@@ -16,10 +16,17 @@ permissions: {}             # needs no access to the repository at all
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      STAGING_URL: ${{ vars.STAGING_URL }}
     steps:
+      - name: Check the configuration
+        run: |
+          if [ -z "$STAGING_URL" ]; then
+            echo "::error::Repository variable STAGING_URL is not set"
+            exit 1
+          fi
+
       - name: Ping staging health endpoint
         run: curl -fsS --max-time 120 --retry 2 --retry-delay 10 "$STAGING_URL/api/health"
-        env:
-          STAGING_URL: ${{ vars.STAGING_URL }}
         # --max-time 120 allows for Render's roughly one-minute wake-up
         # from sleep; a check that still fails after two retries is down.

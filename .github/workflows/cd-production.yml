@@ -41,6 +41,19 @@ jobs:
       # a form must not be able to inject shell commands.
 
     steps:
+      - name: Check the deployment configuration
+        run: |
+          missing=0
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Secret RENDER_DEPLOY_HOOK is not set in the 'production' environment"
+            missing=1
+          fi
+          if [ -z "$APP_URL" ]; then
+            echo "::error::Repository variable PRODUCTION_URL is not set"
+            missing=1
+          fi
+          exit $missing
+
       - name: Validate the requested SHA
         run: |
           if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then

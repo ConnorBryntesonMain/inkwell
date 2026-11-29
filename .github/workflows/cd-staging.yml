@@ -42,6 +42,21 @@ jobs:
       DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
       SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
+      - name: Check the deployment configuration
+        run: |
+          missing=0
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Secret RENDER_DEPLOY_HOOK is not set in the 'staging' environment"
+            missing=1
+          fi
+          if [ -z "$APP_URL" ]; then
+            echo "::error::Repository variable STAGING_URL is not set"
+            missing=1
+          fi
+          exit $missing
+        # Without this check, a missing secret or variable makes curl fail
+        # with an unclear "URL rejected" error in the next step.
+
       - name: Check out the load-test scripts
         uses: actions/checkout@v5
         with:
