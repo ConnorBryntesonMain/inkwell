@@ -27,6 +27,8 @@ test("full flow: register, then log in with the same credentials (US-01, US-02 v
 
   expect(registerRes.status).toBe(201);
   const registeredUser = registerRes.body.user;
+  // Only toPublicUser's fields leave the server -- never passwordHash or email.
+  expect(registeredUser).toEqual({ id: expect.any(String), displayName: "Alice" });
 
   // Act: log in as that user
   const loginRes = await request(app)
@@ -35,7 +37,7 @@ test("full flow: register, then log in with the same credentials (US-01, US-02 v
 
   // Assert: login finds the same user that registration created
   expect(loginRes.status).toBe(200);
-  expect(loginRes.body.user.id).toBe(registeredUser.id);
+  expect(loginRes.body.user).toEqual({ id: registeredUser.id, displayName: "Alice" });
   expect(typeof loginRes.body.accessToken).toBe("string");
 });
 
