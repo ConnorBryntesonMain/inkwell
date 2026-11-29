@@ -13,7 +13,8 @@ services:
       url: ghcr.io/connorbryntesonmain/inkwell-server:d1d1ee2eb923ac90721313827ef9c1a0bb144f37
       creds:
         fromRegistryCreds:
-          name: ghcr-read-packages
+          name: GitHub
+          
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
@@ -35,7 +36,7 @@ services:
       url: ghcr.io/connorbryntesonmain/inkwell-server:d1d1ee2eb923ac90721313827ef9c1a0bb144f37
       creds:
         fromRegistryCreds:
-          name: ghcr-read-packages
+          name: GitHub
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
@@ -55,4 +56,3 @@ databases:
     # Section 4.3b's free-tier caveat, encoded directly in the file
     # that provisions it: this database expires 30 days after creation
     # on Render's free plan and must be recreated or upgraded — flagged
-    # here explicitly, not discovered by surprise in production.
