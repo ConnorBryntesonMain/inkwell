@@ -26,49 +26,6 @@ services:
         generateValue: true
       - key: REFRESH_TOKEN_SECRET
         generateValue: true
-  - type: web
-    name: inkwell-production
-    runtime: image
-    plan: free
-    image:
-      url: ghcr.io/connorbryntesonmain/inkwell-server:d1d1ee2eb923ac90721313827ef9c1a0bb144f37
-      creds:
-        fromRegistryCreds:
-          name: ghcr-read-packages
-    healthCheckPath: /api/health
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: inkwell-db
-          property: connectionString
-      - key: NODE_ENV
-        value: production
-      - key: ACCESS_TOKEN_SECRET
-        generateValue: true
-      - key: REFRESH_TOKEN_SECRET
-        generateValue: true
-databases:
-  - name: inkwell-db
-    plan: free
-    # Section 4.3b's free-tier caveat, encoded directly in the file
-    # that provisions it: this database expires 30 days after creation
-    # on Render's free plan and must be recreated or upgraded — flagged
-    # here explicitly, not discovered by surprise in production.
-      creds:
-        fromRegistryCreds:
-          name: ghcr-read-packages
-    healthCheckPath: /api/health
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: inkwell-db
-          property: connectionString
-      - key: NODE_ENV
-        value: staging
-      - key: ACCESS_TOKEN_SECRET
-        generateValue: true
-      - key: REFRESH_TOKEN_SECRET
-        generateValue: true
 
   - type: web
     name: inkwell-production
@@ -98,4 +55,3 @@ databases:
     # Section 4.3b's free-tier caveat, encoded directly in the file
     # that provisions it: this database expires 30 days after creation
     # on Render's free plan and must be recreated or upgraded — flagged
-    # here explicitly, not discovered by surprise in production.
