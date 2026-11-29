@@ -13,7 +13,7 @@ services:
       url: ghcr.io/connorbryntesonmain/inkwell-server:d1d1ee2eb923ac90721313827ef9c1a0bb144f37
       creds:
         fromRegistryCreds:
-          name: ghcr-read-packages
+          name: GitHub
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
@@ -35,7 +35,7 @@ services:
       url: ghcr.io/connorbryntesonmain/inkwell-server:d1d1ee2eb923ac90721313827ef9c1a0bb144f37
       creds:
         fromRegistryCreds:
-          name: ghcr-read-packages
+          name: GitHub
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
