@@ -10,25 +10,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/ConnorBryntesonMain/inkwell-server:A Blueprint file was found, but there were a few issues.
-
-services[0].image
-image "ghcr.io/ConnorBryntesonMain/inkwell-server:5b7236fdc62bcc92c271ac919533f8d6da2870bc" not found
-services[1].image
-image "ghcr.io/ConnorBryntesonMain/inkwell-server:5b7236fdc62bcc92c271ac919533f8d6da2870bc" not found
-
-# render.yaml
-#
-# Section 4.3b's Infrastructure as Code, made concrete: this file
-# declares Inkwell's free-tier infrastructure once, reproducibly,
-# rather than clicking it together by hand in Render's dashboard.
-services:
-  - type: web
-    name: inkwell-staging
-    runtime: image
-    plan: free
-    image:
-      url: ghcr.io/ConnorBryntesonMain/inkwell-server:5b7236fdc62bcc92c271ac919533f8d6da2870bc
+      url: ghcr.io/connorbryntesonmain/inkwell-server:d1d1ee2eb923ac90721313827ef9c1a0bb144f37
       creds:
         fromRegistryCreds:
           name: ghcr-read-packages
